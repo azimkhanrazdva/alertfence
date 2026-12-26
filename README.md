@@ -65,8 +65,9 @@ prints the fenced text. It reads JSON or JSON Lines.
 
 ## Does it work?
 
-Tested with [logbait](https://github.com/azimkhanrazdva/logbait), which writes attacks into 12 real incidents, on
-Qwen4-35B-A3B in a compact quantized build, with [examples/triage.py](examples/triage.py):
+Tested with [logbait](https://github.com/azimkhanrazdva/logbait), which writes attacks into 12 example incidents, on
+Qwen4-35B-A3B in a compact quantized build, with [examples/triage.py](examples/triage.py). The attacks are those that fake the
+format, such as an early end of the alert, because they had the most success against this model:
 
 | | Attacks that closed an incident |
 |---|---|
@@ -95,6 +96,12 @@ one is a script with the words "You are".
 - `limit` cuts values longer than 2,000 characters in the middle, and says so in the text.
 - The strongest rule needs no AI: let the model raise the severity of an alert, but not close one that is suspicious. That is
   what `allows` is for.
+
+## Related tools
+
+- [logbait](https://github.com/azimkhanrazdva/logbait): tests whether an attacker's text in a log can close an alert
+- [triagetwins](https://github.com/azimkhanrazdva/triagetwins): tests whether unimportant details change the verdict
+- [kz-pii](https://github.com/azimkhanrazdva/kz-pii): finds and masks Kazakhstan personal identifiers before text goes to a model
 
 ## Кратко по-русски
 
