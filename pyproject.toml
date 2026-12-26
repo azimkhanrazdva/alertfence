@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alertfence"
+description = "Put security alerts into LLM prompts so that text inside them cannot pass for structure or decisions"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = []
+keywords = ["llm", "prompt-injection", "soc", "siem", "security", "ai-security", "spotlighting"]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.11", "pytest>=8.2", "ruff>=0.6"]
+
+[project.scripts]
+alertfence = "alertfence.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "alertfence.__version__" }
+
+[tool.setuptools.package-data]
+alertfence = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603"]
+"benchmarks/*" = ["S311"]
+
+[tool.mypy]
+strict = true
+packages = ["alertfence"]
